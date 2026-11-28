@@ -51,7 +51,7 @@ MCA-PBL-Project/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/abhishek-ray-dta/MCA-PBL-Project.git
+   git clone https://github.com/im-abhishekray/MCA-PBL-Project.git
    cd MCA-PBL-Project
    ```
 2. Navigate to any project folder and run:
@@ -64,4 +64,4 @@ MCA-PBL-Project/
 
 ## Author
 - **Abhishek Ray** — MCA (2026–2028), Brainware University
-- GitHub: [@abhishek-ray-dta](https://github.com/abhishek-ray-dta)
+- GitHub: [@im-abhishekray](https://github.com/im-abhishekray)
