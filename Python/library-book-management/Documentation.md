@@ -1,57 +1,100 @@
-# PROJECT REPORT: Library Book Management System
+# LIBRARY BOOK MANAGEMENT SYSTEM
 
-**Course:** Master of Computer Applications (MCA) — 1st Semester  
-**Subject:** Problem Solving Using Python (MCA17400)  
-**Technology Stack:** Python 3, SQLite3 (CLI Application)
+**A PROJECT REPORT**  
+Submitted by **ABHISHEK RAY**  
+- **Student Code:** `BWU/MCA/26/116`  
+- **Registration Number:** `26102000497`  
+- **Roll Number:** `26102410104`  
+- **Degree:** Master of Computer Applications (MCA) — 1st Semester  
+- **Department:** Department of Computer Science  
+- **Institution:** Brainware University, Barasat, West Bengal  
+- **Course:** Problem Solving Using Python (`MCA17400`)  
+- **Date:** December 2026  
 
 ---
 
-## 1. Abstract
-The **Library Book Management System** is a Python CLI application backed by SQLite that automates book inventory and circulation tracking. Librarians or users can add books, search by title or author, issue available copies to borrowers, and process returns while keeping real-time availability accurate.
+## Abstract
+The **Library Book Management System** is a menu-driven Python CLI application developed to automate book inventory tracking, keyword catalog searches, and issue/return workflows using SQLite3 (`library_books.db`). Every issue decrements `available_qty` only when stock `> 0`, and every return stamps `return_date` while restoring stock atomically.
 
-## 2. Problem Statement
-Develop a basic library system to add books, search for books, issue books, and return books while maintaining a simple record of available and issued books.
+**Keywords:** Library Management, Book Issue, Return Tracking, Python, SQLite3, Inventory Control
 
-## 3. Objectives
-- Maintain accurate book stock (`total_qty` and `available_qty`) in SQLite (`library_books.db`).
-- Enable fast keyword search across book titles and authors.
-- Prevent over-issuing when available copies reach zero.
-- Track active borrowers and return dates cleanly.
+---
 
-## 4. System Requirements
-- **Software:** Python 3.x, SQLite3 (standard library `sqlite3` and `datetime`).
-- **Hardware:** Standard PC/Laptop with 2 GB RAM and 50 MB free disk space.
+## Chapter 1 & 2: Introduction & Objectives
+- **Problem Statement:** Develop a library system in Python to add books, search by title/author, issue books to borrowers, and record returns while accurately maintaining available vs. issued copies.
+- **Objectives:** Separate catalog storage (`books`) from circulation history (`issues`), prevent over-issuing or duplicate returns, and support fast keyword lookup via SQL `LIKE`.
 
-## 5. Database Design
-| Table | Columns | Constraints |
-|---|---|---|
-| `books` | `book_id INTEGER`, `title TEXT`, `author TEXT`, `total_qty INTEGER`, `available_qty INTEGER` | `PRIMARY KEY (book_id)` |
-| `issues` | `issue_id INTEGER`, `book_id INTEGER`, `borrower TEXT`, `issue_date TEXT`, `return_date TEXT` | `PRIMARY KEY (issue_id)`, `FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE` |
+---
 
-## 6. Algorithm / Working Steps
-1. Initialize `books` and `issues` tables on startup and seed default books if empty.
-2. Present CLI menu (`Add Book`, `View All Books`, `Search Book`, `Issue Book`, `Return Book`, `View Issued Books`, `Exit`).
-3. On **Issue Book**, verify `available_qty > 0`, decrement `available_qty` by 1, and insert a row into `issues` with today's ISO date.
-4. On **Return Book**, list active unreturned issues (`return_date IS NULL`), set `return_date` to today's date, and increment `available_qty` by 1.
+## Chapter 3 & 4: Planning & Requirements
+| ID | Functional Requirement |
+|---|---|
+| FR1 | Add books with Title, Author, and positive integer Total Copies. |
+| FR2 | List all books ordered by `book_id` showing `Available / Total`. |
+| FR3 | Search books by title or author substring (`LIKE`). |
+| FR4 | Issue available copies (`available_qty > 0`) and record borrower & `issue_date`. |
+| FR5 | Return active issues (`return_date IS NULL`) and restore `available_qty`. |
+| FR6 | Display all currently unreturned issued books. |
 
-## 7. Sample Output
+---
+
+## Chapter 5: System Flow
+```mermaid
+erDiagram
+    books ||--o{ issues : "1:N CASCADE"
+    books {
+        INTEGER book_id PK
+        TEXT title
+        TEXT author
+        INTEGER total_qty
+        INTEGER available_qty
+    }
+    issues {
+        INTEGER issue_id PK
+        INTEGER book_id FK
+        TEXT borrower
+        TEXT issue_date
+        TEXT return_date
+    }
+```
+
+---
+
+## Chapter 6: Proposed Design
+- **Catalog (`books`):** Tracks static `total_qty` and live `available_qty`.
+- **Circulation (`issues`):** Tracks active (`return_date IS NULL`) and completed (`return_date` populated) borrowings via `FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE`.
+
+---
+
+## Chapter 7: Experimental Result
+### 7.1 Verified Execution Output
 ```text
 Library Book Management System
-1. Add Book
-2. View All Books
-3. Search Book
-4. Issue Book
-5. Return Book
-6. View Issued Books
-0. Exit
 Choice: 2
-
 ID   Title                        Author               Available / Total
 1    Python Crash Course          Eric Matthes         3/4
 2    Database System Concepts     Silberschatz         3/3
 3    Artificial Intelligence      Stuart Russell       2/2
 4    Clean Code                   Robert C. Martin     2/3
+
+Choice: 4 -> Book ID to issue: 2 | Borrower Name: Rohan
+Issued 'Database System Concepts' to Rohan.
+
+Choice: 5 -> Issue ID to return: 3
+Book returned.
 ```
 
-## 8. Conclusion & Future Scope
-The application reliably manages library book circulation and prevents inventory inconsistencies through relational foreign keys and transactions. Future upgrades can include due-date fine calculation and member registration.
+### 7.2 Executed Test Cases
+| Test ID | Scenario | Observed Result | Status |
+|---|---|---|---|
+| TC01 | View catalog (`2`) | Shows 4 seeded books with `Available / Total` | PASS |
+| TC02 | Search `'Python'` (`3`) | Matches Book ID 1 (`Python Crash Course`) | PASS |
+| TC03 | Issue Book ID 2 (`4`) | Decrements stock & creates `IssueID 3` | PASS |
+| TC04 | View issued list (`6`) | Displays `IssueID 3` assigned to `Rohan` | PASS |
+| TC05 | Return `IssueID 3` (`5`) | Stamps `return_date` & restores stock (`3/3`) | PASS |
+
+---
+
+## Chapter 8 & 9: Future Scope & Conclusion
+- **Future Scope:** Due-date tracking, overdue fine calculation, member directory, and GUI/web dashboard.
+- **Conclusion:** Accurately automates library stock synchronization using Python 3 and SQLite3. Full formatted report: [Library_Book_Management_BWU_Project_Report.pdf](Library_Book_Management_BWU_Project_Report.pdf).

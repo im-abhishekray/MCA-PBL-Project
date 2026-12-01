@@ -21,11 +21,11 @@ All Python PBL projects are menu-driven **CLI applications** built with **Python
 
 | # | Project Name | Folder | Database |
 |---|---|---|---|
-| 1 | Student Grade Management System | `Python/Student Grade Management` | `student_grades.db` |
-| 2 | Library Book Management System | `Python/Library Book Management` | `library_books.db` |
-| 3 | Quiz Game Using Python | `Python/Quiz Game` | `quiz_game.db` |
-| 4 | Personal Expense Tracker | `Python/Personal Expense Tracker` | `expense_tracker.db` |
-| 5 | Electricity Bill Calculator | `Python/Electricity Bill Calculator` | `electricity_bills.db` |
+| 1 | Student Grade Management System | [student-grade-management](Python/student-grade-management) | `student_grades.db` |
+| 2 | Library Book Management System | [library-book-management](Python/library-book-management) | `library_books.db` |
+| 3 | Quiz Game Using Python | [quiz-game](Python/quiz-game) | `quiz_game.db` |
+| 4 | Personal Expense Tracker | [personal-expense-tracker](Python/personal-expense-tracker) | `expense_tracker.db` |
+| 5 | Electricity Bill Calculator | [electricity-bill-calculator](Python/electricity-bill-calculator) | `electricity_bills.db` |
 
 ---
 
@@ -35,11 +35,11 @@ All Python PBL projects are menu-driven **CLI applications** built with **Python
 MCA-PBL-Project/
 ├── README.md
 ├── Python/
-│   ├── Electricity Bill Calculator/
-│   ├── Library Book Management/
-│   ├── Personal Expense Tracker/
-│   ├── Quiz Game/
-│   └── Student Grade Management/
+│   ├── electricity-bill-calculator/
+│   ├── library-book-management/
+│   ├── personal-expense-tracker/
+│   ├── quiz-game/
+│   └── student-grade-management/
 ├── DBMS/        (Upcoming)
 ├── AI/          (Upcoming)
 └── IWD/         (Upcoming)
@@ -56,7 +56,7 @@ MCA-PBL-Project/
    ```
 2. Navigate to any project folder and run:
    ```bash
-   cd "Python/Student Grade Management"
+   cd Python/student-grade-management
    python main.py
    ```
 
